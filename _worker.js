@@ -1,13 +1,17 @@
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    const origin = "http://18.189.26.210:5679";
 
     // IP da sua EC2 + porta 5679
-    const targetUrl = `http://18.189.26.210.rawdns.cloudflare.com:5679${url.pathname}${url.search}`;
+    const targetUrl = `${origin}${url.pathname}${url.search}`;
 
     const modifiedRequest = new Request(targetUrl, {
       method: request.method,
-      headers: request.headers,
+      headers: {
+        ...Object.fromEntries(request.headers),
+        "Host": "18.189.26.210"
+      },
       body: request.body,
       redirect: 'follow'
     });

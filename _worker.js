@@ -3,7 +3,7 @@ export default {
     const url = new URL(request.url);
 
     // IP da sua EC2 + porta 5679
-    const targetUrl = `http://18.189.26.210:5679${url.pathname}${url.search}`;
+    const targetUrl = `http://18.189.26.210.rawdns.cloudflare.com:5679${url.pathname}${url.search}`;
 
     const modifiedRequest = new Request(targetUrl, {
       method: request.method,
